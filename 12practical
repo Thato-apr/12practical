@@ -1,0 +1,69 @@
+import java.util.Arrays;
+import java.util.Random;
+
+public class Main {
+
+ public static double mcsOn3(int[] X) {
+        int n = X.length;
+        double maxsofar = 0;
+        for (int low = 0; low < n; low++) {
+            for (int high = low; high < n; high++) {
+                double sum = 0;
+                for (int r = low; r <= high; r++) {
+                    sum += X[r];
+                }
+                if (sum > maxsofar) {
+                    maxsofar = sum;
+                }
+            }
+        }
+        return maxsofar;
+    }
+
+   public static double mcsOn2A(int[] X) {
+        int n = X.length;
+        double maxsofar = 0;
+        for (int low = 0; low < n; low++) {
+            double sum = 0;
+            for (int r = low; r < n; r++) {
+                sum += X[r];
+                if (sum > maxsofar) {
+                    maxsofar = sum;
+                }
+            }
+        }
+        return maxsofar;
+    }
+
+    public static double mcsOn(int[] X) {
+        double maxSoFar = 0.0;
+        double maxToHere = 0.0;
+        for (int x : X) {
+            maxToHere = Math.max(maxToHere + x, 0.0);
+            maxSoFar = Math.max(maxSoFar, maxToHere);
+        }
+        return maxSoFar;
+    }
+
+    public static void main(String[] args) {
+        int n = 20;
+        int[] X = new int[n];
+        Random rand = new Random();
+        int countP = 0, countM = 0;
+
+        for (int k = 0; k < n; k++) {
+            // Equivalent to randint(1,n)*(-1)**randint(2,4)
+            int val = (rand.nextInt(n) + 1) * (int) Math.pow(-1, rand.nextInt(3) + 2);
+            X[k] = val;
+            if (val < 0) countM++; else countP++;
+        }
+
+        System.out.printf("countM = %d  countP = %d\n", countM, countP);
+        System.out.println(Arrays.toString(X));
+
+        System.out.println(mcsOn3(X));
+        System.out.println(mcsOn2A(X));
+        System.out.println(mcsOn(X));
+
+    }
+}
